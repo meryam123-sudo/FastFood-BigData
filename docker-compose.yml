@@ -88,8 +88,8 @@ services:
       - "9000:9000"
       - "9001:9001"
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
     volumes:
       - minio_data:/data
 
@@ -106,8 +106,12 @@ services:
     environment:
       JUPYTER_TOKEN: fastfoodlocal
       SPARK_MASTER: spark://spark-master:7077
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      PYSPARK_SUBMIT_ARGS: "--jars /usr/local/spark/jars/custom/hadoop-aws-3.3.4.jar,/usr/local/spark/jars/custom/aws-java-sdk-bundle-1.12.262.jar pyspark-shell"
     volumes:
       - ./scripts:/home/jovyan/work
+      - ./jars:/usr/local/spark/jars/custom:ro
     depends_on:
       - spark-master
 
