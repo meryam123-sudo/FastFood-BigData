@@ -1,0 +1,18 @@
+services:
+  dashboard:
+    build:
+      context: ./dashboard
+    ports:
+      - "8502:8501"
+    environment:
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Variable MinIO manquante}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Variable MinIO manquante}
+      DASHBOARD_DOCKER: "true"
+    volumes:
+      - ./scripts:/scripts:ro
+    depends_on:
+      - minio
+      - kafka
+      - spark-master
+    restart: unless-stopped

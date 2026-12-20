@@ -1,0 +1,8 @@
+﻿streamlit
+pandas
+plotly
+boto3
+pyarrow
+deltalake
+streamlit-autorefresh
+networkx
