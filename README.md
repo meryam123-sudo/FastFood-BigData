@@ -677,3 +677,17 @@ Le dashboard propose une actualisation toutes les 30 secondes.
 - Le monitoring Docker verifie l'accessibilite reseau.
 - Les donnees MinIO ne sont pas versionnees dans Git.
 
+
+## Integration des contributions du binome
+
+Les contributions des branches personne1 et niama sont reunies.
+
+### Notebooks complementaires
+
+- scripts/partie3_spark_sql.ipynb : version principale Spark SQL.
+- scripts/partie3_spark_sql_niama.ipynb : analyses Spark SQL de Niama.
+- scripts/partie5_structured_streaming.ipynb : version principale Streaming.
+- scripts/partie5_streaming.ipynb : travaux Streaming de Niama.
+
+Les deux versions sont conservees afin de valoriser les contributions individuelles.
+
